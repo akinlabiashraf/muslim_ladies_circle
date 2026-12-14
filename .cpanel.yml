@@ -1,0 +1,8 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=$HOME/public_html/muslimladiescircle.org.ng/
+    - /bin/mkdir -p $DEPLOYPATH
+    - /bin/cp -rf *.php $DEPLOYPATH
+    - /bin/cp -rf includes $DEPLOYPATH
+    - /bin/cp -rf assets $DEPLOYPATH

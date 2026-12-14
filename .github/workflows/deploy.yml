@@ -12,30 +12,48 @@ concurrency:
 
 jobs:
   deploy:
-    name: Sync Website to cPanel Add-on Domain
+    name: Pull & Deploy to cPanel via HTTPS UAPI
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - name: Pull latest code & run .cpanel.yml on cPanel
+        env:
+          RAW_HOST: ${{ secrets.CPANEL_HOST }}
+          CPANEL_USER: ${{ secrets.CPANEL_USER }}
+          CPANEL_API_TOKEN: ${{ secrets.CPANEL_API_TOKEN }}
+        run: |
+          set -euo pipefail
 
-      - name: Deploy changed files via FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftp
-          port: 21
-          timeout: 60000
-          server-dir: ./
-          dangerous-clean-slate: false
-          exclude: |
-            **/.git*
-            **/.git*/**
-            **/.github/**
-            **/*.zip
-            **/*.docx
-            **/*.log
-            **/scratch_*
-            README.md
+          # Normalize CPANEL_HOST (handles both "fuocics.org.ng" and "https://fuocics.org.ng:2083")
+          CLEAN_HOST=$(echo "$RAW_HOST" | sed -E 's|^https?://||; s|:[0-9]+/?$||; s|/$||')
+          BASE_URL="https://${CLEAN_HOST}:2083"
+          REPO_ROOT="/home/${CPANEL_USER}/repositories/muslim_ladies_circle"
+
+          echo "1) Pulling latest 'main' branch from GitHub onto cPanel..."
+          UPDATE_RES=$(curl -sS -k --fail-with-body \
+            -H "Authorization: cpanel ${CPANEL_USER}:${CPANEL_API_TOKEN}" \
+            --get \
+            --data-urlencode "repository_root=${REPO_ROOT}" \
+            --data-urlencode "branch=main" \
+            "${BASE_URL}/execute/VersionControl/update")
+
+          echo "$UPDATE_RES" | jq .
+          if [ "$(echo "$UPDATE_RES" | jq -r '.status')" != "1" ]; then
+            echo "::error::cPanel Git pull failed!"
+            exit 1
+          fi
+
+          echo "2) Triggering cPanel .cpanel.yml deployment to muslimladiescircle.org.ng..."
+          DEPLOY_RES=$(curl -sS -k --fail-with-body \
+            -H "Authorization: cpanel ${CPANEL_USER}:${CPANEL_API_TOKEN}" \
+            --get \
+            --data-urlencode "repository_root=${REPO_ROOT}" \
+            "${BASE_URL}/execute/VersionControlDeployment/create")
+
+          echo "$DEPLOY_RES" | jq .
+          if [ "$(echo "$DEPLOY_RES" | jq -r '.status')" != "1" ]; then
+            echo "::error::cPanel deployment failed!"
+            exit 1
+          fi
+
+          echo "✅ Deployment to muslimladiescircle.org.ng triggered successfully!"
