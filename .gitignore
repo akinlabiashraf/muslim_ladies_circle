@@ -1,0 +1,52 @@
+# ==============================================================
+# MLC Website .gitignore
+# Excludes large archives, Word documents, scratch thumbnails,
+# and raw root media duplicates (live assets live inside assets/)
+# ==============================================================
+
+# Archives & Backups (mlc.zip is 131MB - exceeds GitHub 100MB limit)
+*.zip
+*.rar
+*.tar
+*.tar.gz
+*.sql
+*.bak
+
+# Source Documents (not served on the website)
+*.docx
+*.doc
+*.xlsx
+*.pdf
+
+# Temporary / Scratch files
+/scratch_*
+*.log
+*.tmp
+
+# Local design/reference folders (not served on the live website)
+/Admin Template/
+/Template/
+/MLC Images/
+/members images and details/
+/other mlc image (added to the gallery and some pages as backgrond image)/
+/prompt images/
+
+# Raw root media duplicates (already optimized & placed inside assets/)
+/Modal video.mp4
+/MLC Muslimah fair.jpeg
+/About hero image.jpg
+/cresent school.jpg
+/flashing News.jpg
+/meeting on gallery page.jpg
+/update image 1.jpeg
+/update image 2.jpeg
+/update image 3.jpeg
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+.env
+.env.*
