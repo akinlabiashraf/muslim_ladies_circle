@@ -171,6 +171,10 @@
 
     function openFairModal() {
         if (isFairModalOpen) return;
+        // Failsafe: never open or lock scroll if modal stylesheet hasn't loaded
+        if (window.getComputedStyle(overlay).position !== "fixed") {
+            return;
+        }
         // Close welcome video modal if it happens to be open
         var videoOverlay = document.getElementById("mlcVideoModalOverlay");
         if (videoOverlay && videoOverlay.classList.contains("is-open")) {

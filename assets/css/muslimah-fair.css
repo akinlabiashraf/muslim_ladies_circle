@@ -1,0 +1,1596 @@
+﻿/* ==========================================================================
+   MUSLIMAH FAIR 2026 â€” LIVE COUNTDOWN, MODAL, HOME & NEWS SHOWCASE
+   ========================================================================== */
+
+/* 1. Shared Live Countdown Component */
+.mf-countdown-box {
+  background: linear-gradient(135deg, #062f15 0%, #0B5325 55%, #3d0f5c 100%);
+  border: 1.5px solid rgba(212, 175, 55, 0.55);
+  border-radius: 18px;
+  padding: 18px 20px;
+  box-shadow: 0 14px 34px rgba(6, 47, 21, 0.22);
+  position: relative;
+  overflow: hidden;
+}
+
+.mf-countdown-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top right, rgba(212, 175, 55, 0.16), transparent 55%);
+  pointer-events: none;
+}
+
+.mf-countdown-status {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: #f3d678;
+  text-align: center;
+  margin-bottom: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.mf-countdown-status.is-live {
+  color: #ffffff;
+  background: rgba(160, 0, 0, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  padding: 6px 12px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.mf-countdown-status.is-ended {
+  color: #d7f5c5;
+}
+
+.mf-countdown-grid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+.mf-time-unit {
+  flex: 1 1 0;
+  min-width: 64px;
+  background: rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  padding: 11px 6px 9px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.mf-time-unit-sec {
+  background: rgba(212, 175, 55, 0.16);
+  border-color: rgba(243, 214, 120, 0.45);
+}
+
+.mf-time-value {
+  font-family: var(--tl-ff-heading);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.05;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.5px;
+  display: block;
+}
+
+.mf-time-unit-sec .mf-time-value {
+  color: #ffe382;
+}
+
+.mf-time-value.mf-tick {
+  animation: mfSecPulse 0.32s ease;
+}
+
+@keyframes mfSecPulse {
+  0% { transform: scale(1.12); opacity: 0.78; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.mf-time-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #cde6cf;
+  margin-top: 4px;
+  display: block;
+}
+
+.mf-time-sep {
+  font-family: var(--tl-ff-heading);
+  font-size: 24px;
+  font-weight: 700;
+  color: rgba(243, 214, 120, 0.75);
+  line-height: 1;
+  padding-bottom: 12px;
+}
+
+/* Compact Countdown Strip (for Blog Card & Sidebar) */
+.mf-countdown-compact {
+  padding: 12px 12px;
+  border-radius: 14px;
+}
+
+.mf-countdown-compact .mf-countdown-status {
+  font-size: 10px;
+  margin-bottom: 8px;
+}
+
+.mf-countdown-compact .mf-countdown-grid {
+  gap: 5px;
+}
+
+.mf-countdown-compact .mf-time-unit {
+  min-width: 48px;
+  padding: 7px 4px 6px;
+  border-radius: 10px;
+}
+
+.mf-countdown-compact .mf-time-value {
+  font-size: 20px;
+}
+
+.mf-countdown-compact .mf-time-label {
+  font-size: 9px;
+  letter-spacing: 0.6px;
+}
+
+.mf-countdown-compact .mf-time-sep {
+  font-size: 16px;
+  padding-bottom: 10px;
+}
+
+/* 2. Muslimah Fair 2026 Modal Popup */
+.mf-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 9999999;
+  background: rgba(3, 19, 10, 0.84);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.mf-modal-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.mf-modal-backdrop.is-closing {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.mf-modal-dialog {
+  width: 100%;
+  max-width: 980px;
+  max-height: 92vh;
+  max-height: 92dvh;
+  background: #ffffff;
+  border-radius: 24px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(212, 175, 55, 0.35);
+  transform: translateY(28px) scale(0.95);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mf-modal-backdrop.is-open .mf-modal-dialog {
+  transform: translateY(0) scale(1);
+}
+
+.mf-modal-top-accent {
+  height: 6px;
+  width: 100%;
+  background: linear-gradient(90deg, #0B5325 0%, #82C341 35%, #d4af37 65%, #5b1478 100%);
+  position: sticky;
+  top: 0;
+  z-index: 25;
+}
+
+.mf-modal-close-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 30;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(6, 47, 21, 0.9);
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  transition: all 0.25s ease;
+}
+
+.mf-modal-close-btn:hover {
+  background: var(--mlc-accent-red);
+  border-color: var(--mlc-accent-red);
+  transform: rotate(90deg) scale(1.06);
+}
+
+.mf-modal-grid {
+  display: grid;
+  grid-template-columns: 390px 1fr;
+  align-items: stretch;
+}
+
+.mf-modal-flyer-col {
+  background: linear-gradient(160deg, #1b0b28 0%, #083318 100%);
+  padding: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.mf-modal-flyer-frame {
+  position: relative;
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2.5px solid rgba(243, 214, 120, 0.65);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  background: #ffffff;
+}
+
+.mf-modal-flyer-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  transition: transform 0.35s ease;
+}
+
+.mf-modal-flyer-frame:hover .mf-modal-flyer-img {
+  transform: scale(1.02);
+}
+
+.mf-flyer-ribbon {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 5;
+  background: linear-gradient(135deg, #A00000, #c70b0b);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mf-flyer-zoom-hint {
+  background: rgba(6, 47, 21, 0.92);
+  color: #e6f4e8;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
+  padding: 7px 10px;
+}
+
+.mf-modal-info-col {
+  padding: 26px 28px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.mf-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  background: rgba(11, 83, 37, 0.09);
+  border: 1px solid rgba(11, 83, 37, 0.2);
+  color: var(--mlc-primary-emerald);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  padding: 5px 13px;
+  border-radius: 999px;
+}
+
+.mf-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mlc-accent-red);
+  box-shadow: 0 0 0 0 rgba(160, 0, 0, 0.7);
+  animation: mfDotPulse 1.6s infinite;
+  display: inline-block;
+}
+
+@keyframes mfDotPulse {
+  0% { box-shadow: 0 0 0 0 rgba(160, 0, 0, 0.65); }
+  70% { box-shadow: 0 0 0 8px rgba(160, 0, 0, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(160, 0, 0, 0); }
+}
+
+.mf-modal-heading {
+  font-size: 24px;
+  line-height: 1.28;
+  font-weight: 700;
+  color: #0b2d18;
+  margin: 0;
+  padding-right: 28px;
+}
+
+.mf-modal-heading span {
+  color: #5b1478;
+}
+
+.mf-modal-excerpt {
+  font-size: 13.8px;
+  line-height: 1.6;
+  color: #4b5563;
+  margin: 0;
+}
+
+.mf-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.mf-meta-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #f5f9f6;
+  border: 1px solid #e2eee5;
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.mf-meta-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: rgba(11, 83, 37, 0.12);
+  color: var(--mlc-primary-emerald);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.mf-meta-item small {
+  display: block;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #6b7280;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.mf-meta-item strong {
+  display: block;
+  font-size: 12.8px;
+  color: #112a1a;
+  line-height: 1.3;
+  margin-top: 2px;
+}
+
+.mf-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.mf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.mf-btn-crimson {
+  background: linear-gradient(135deg, #A00000, #c21212);
+  color: #ffffff !important;
+  border: 1px solid #A00000;
+  box-shadow: 0 6px 16px rgba(160, 0, 0, 0.24);
+}
+
+.mf-btn-crimson:hover {
+  background: linear-gradient(135deg, #7f0000, #A00000);
+  transform: translateY(-2px);
+  color: #ffffff !important;
+}
+
+.mf-btn-emerald {
+  background: var(--mlc-primary-emerald);
+  color: #ffffff !important;
+  border: 1px solid var(--mlc-primary-emerald);
+}
+
+.mf-btn-emerald:hover {
+  background: #063918;
+  transform: translateY(-2px);
+  color: #ffffff !important;
+}
+
+.mf-btn-outline {
+  background: #ffffff;
+  color: #5b1478 !important;
+  border: 1.5px solid #5b1478;
+}
+
+.mf-btn-outline:hover {
+  background: #5b1478;
+  color: #ffffff !important;
+  transform: translateY(-2px);
+}
+
+.mf-modal-footer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid #e8efe9;
+}
+
+.mf-modal-footer-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.mf-dont-show-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: #5a6760;
+  cursor: pointer;
+  margin: 0;
+}
+
+.mf-dont-show-label input[type="checkbox"] {
+  accent-color: var(--mlc-primary-emerald);
+  width: 15px;
+  height: 15px;
+}
+
+.mf-pr-credit {
+  font-size: 12px;
+  color: #5b1478;
+  background: rgba(91, 20, 120, 0.08);
+  padding: 4px 10px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mf-dismiss-link {
+  background: transparent;
+  border: none;
+  color: var(--mlc-primary-emerald);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 2px;
+}
+
+.mf-dismiss-link:hover {
+  color: var(--mlc-accent-red);
+}
+
+/* 3. Floating Countdown Launcher Pill (Bottom-Right above Scroll Circle) */
+.mf-floating-trigger {
+  position: fixed;
+  bottom: 92px;
+  right: 24px;
+  z-index: 9998;
+  background: linear-gradient(135deg, #4b0f66 0%, #0B5325 100%);
+  border: 1.5px solid #f3d678;
+  color: #ffffff;
+  padding: 9px 16px 9px 10px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35), 0 0 18px rgba(212, 175, 55, 0.25);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.mf-floating-trigger:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45), 0 0 24px rgba(212, 175, 55, 0.45);
+}
+
+.mf-floating-badge-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f3d678, #d4af37);
+  color: #240732;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.mf-floating-text {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  line-height: 1.15;
+}
+
+.mf-floating-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #ffe382;
+}
+
+.mf-floating-timer {
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 4. Home Page & News Page Featured Showcase Section */
+.mf-showcase-section {
+  background: linear-gradient(180deg, #f5faf6 0%, #ffffff 100%);
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid #e4efe6;
+}
+
+.mf-showcase-wrapper {
+  background: #ffffff;
+  border-radius: 26px;
+  border: 1.5px solid rgba(11, 83, 37, 0.14);
+  box-shadow: 0 24px 64px rgba(11, 83, 37, 0.09);
+  overflow: hidden;
+  position: relative;
+}
+
+.mf-showcase-top-bar {
+  background: linear-gradient(90deg, #062f15 0%, #0B5325 50%, #4b0f66 100%);
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: #ffffff;
+}
+
+.mf-showcase-top-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #ffe382;
+}
+
+.mf-showcase-top-pr {
+  font-size: 12px;
+  font-weight: 600;
+  color: #e4f5e6;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.mf-showcase-body {
+  padding: 36px;
+}
+
+.mf-flyer-showcase-card {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 3px solid var(--mlc-primary-emerald);
+  box-shadow: 0 18px 42px rgba(11, 83, 37, 0.18);
+  background: #14081f;
+}
+
+.mf-flyer-showcase-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  transition: transform 0.35s ease;
+}
+
+.mf-flyer-showcase-card:hover img {
+  transform: scale(1.015);
+}
+
+.mf-category-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 20px;
+}
+
+.mf-category-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #f2f8f3;
+  color: var(--mlc-primary-forest);
+  border: 1px solid #d5e8d9;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+
+.mf-category-chip i {
+  color: #5b1478;
+  font-size: 12px;
+}
+
+.mf-why-attend-box {
+  background: linear-gradient(135deg, #faf6fc 0%, #f3f9f4 100%);
+  border: 1px solid #e3dce9;
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin: 18px 0 22px;
+}
+
+.mf-why-attend-title {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #5b1478;
+  margin-bottom: 10px;
+}
+
+.mf-why-attend-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 16px;
+}
+
+.mf-why-attend-list li {
+  font-size: 13.5px;
+  color: #2d3748;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.45;
+}
+
+.mf-why-attend-list li i {
+  color: var(--mlc-primary-emerald);
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.mf-press-attribution-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid #e6efe8;
+  font-size: 13px;
+  color: #5c6b62;
+}
+
+/* 5. Mobile & Tablet Responsiveness */
+@media (max-width: 991px) {
+  .mf-modal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mf-modal-flyer-col {
+    padding: 18px 18px 10px;
+  }
+
+  .mf-modal-flyer-frame {
+    max-width: 340px;
+    margin: 0 auto;
+  }
+
+  .mf-modal-info-col {
+    padding: 20px 20px 18px;
+  }
+
+  .mf-modal-heading {
+    font-size: 20px;
+    padding-right: 0;
+  }
+
+  .mf-showcase-body {
+    padding: 24px 20px;
+  }
+}
+
+@media (max-width: 576px) {
+  .mf-modal-backdrop {
+    padding: 10px;
+  }
+
+  .mf-modal-dialog {
+    border-radius: 18px;
+  }
+
+  .mf-modal-flyer-frame {
+    max-width: 260px;
+  }
+
+  .mf-time-unit {
+    min-width: 54px;
+    padding: 8px 4px 7px;
+  }
+
+  .mf-time-value {
+    font-size: 24px;
+  }
+
+  .mf-time-sep {
+    font-size: 18px;
+    padding-bottom: 8px;
+  }
+
+  .mf-meta-grid,
+  .mf-why-attend-list {
+    grid-template-columns: 1fr;
+  }
+
+  .mf-modal-actions .mf-btn {
+    width: 100%;
+  }
+
+  .mf-floating-trigger {
+    bottom: 78px;
+    right: 12px;
+    padding: 7px 12px 7px 8px;
+    gap: 8px;
+  }
+
+  .mf-floating-badge-icon {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+  }
+
+  .mf-floating-title {
+    font-size: 9.5px;
+  }
+
+  .mf-floating-timer {
+    font-size: 11.5px;
+  }
+
+  .mf-showcase-top-bar {
+    padding: 12px 16px;
+  }
+
+  .mf-showcase-body {
+    padding: 18px 14px;
+  }
+}
+
+/* ==========================================================================
+   6. MUSLIMAH FAIR 2026 â€” FEATURED EXHIBITORS & VENDOR SPOTLIGHT DIRECTORY
+   ========================================================================== */
+.mf-vendors-section {
+  margin-top: 32px;
+  padding-top: 28px;
+  border-top: 1.5px dashed #d4e6d8;
+}
+
+.mf-vendors-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.mf-vendors-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: #5b1478;
+  margin-bottom: 4px;
+}
+
+.mf-vendors-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #0b2d18;
+  margin: 0;
+}
+
+.mf-btn-sm {
+  padding: 8px 14px;
+  font-size: 12.5px;
+}
+
+.mf-vendor-card {
+  height: 100%;
+  background: linear-gradient(145deg, #130b24 0%, #1c1033 55%, #0a3319 100%);
+  border: 1.5px solid rgba(212, 175, 55, 0.55);
+  border-radius: 18px;
+  padding: 22px;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  box-shadow: 0 14px 32px rgba(19, 11, 36, 0.22);
+}
+
+.mf-vendor-card-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.mf-vendor-badge-crest {
+  width: 58px;
+  height: 58px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #2b174b, #0d0818);
+  border: 2px solid #f3d678;
+  color: #ffe382;
+  font-family: var(--tl-ff-heading);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+.mf-vendor-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.mf-vendor-featured-pill {
+  background: linear-gradient(135deg, #d4af37, #f3d678);
+  color: #1c0b2b;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mf-vendor-cat-pill {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #e9f5eb;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.mf-vendor-name {
+  color: #ffe382 !important;
+  font-size: 21px;
+  font-weight: 700;
+  margin: 0 0 2px;
+  line-height: 1.2;
+}
+
+.mf-vendor-tagline {
+  color: #d6cbe6;
+  font-size: 13px;
+  font-style: italic;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.mf-vendor-offerings {
+  color: #e4f2e7;
+  font-size: 13.5px;
+  line-height: 1.5;
+  margin: 0;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 10px;
+  border-left: 3px solid #f3d678;
+}
+
+.mf-vendor-offerings i {
+  color: #ffe382;
+  margin-right: 5px;
+}
+
+.mf-vendor-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mf-vendor-contact-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(243, 214, 120, 0.32);
+  color: #ffffff !important;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: all 0.22s ease;
+  word-break: break-all;
+}
+
+.mf-vendor-contact-chip i {
+  color: #ffe382;
+}
+
+.mf-vendor-contact-chip:hover {
+  background: #f3d678;
+  color: #1a0b28 !important;
+  border-color: #f3d678;
+  transform: translateY(-1px);
+}
+
+.mf-vendor-contact-chip:hover i {
+  color: #1a0b28;
+}
+
+/* Companion CTA Card for Other Vendors */
+.mf-vendor-cta-card {
+  height: 100%;
+  background: linear-gradient(135deg, #f8f4fb 0%, #f1f8f3 100%);
+  border: 1.5px dashed rgba(91, 20, 120, 0.35);
+  border-radius: 18px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mf-vendor-cta-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(91, 20, 120, 0.12);
+  color: #5b1478;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.mf-vendor-cta-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0b2d18;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.mf-vendor-cta-text {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #4b5563;
+  margin: 0 0 6px;
+}
+
+/* Compact Vendor Strip inside Modal */
+.mf-modal-vendor-strip {
+  background: linear-gradient(135deg, #1b0b28 0%, #0b3a1c 100%);
+  border: 1px solid rgba(243, 214, 120, 0.45);
+  border-radius: 12px;
+  padding: 10px 14px;
+  color: #ffffff;
+}
+
+.mf-modal-vendor-label {
+  font-size: 12px;
+  color: #ffe382;
+  margin-bottom: 6px;
+  line-height: 1.35;
+}
+
+.mf-modal-vendor-label strong {
+  color: #ffffff;
+}
+
+.mf-modal-vendor-label span {
+  color: #cde6cf;
+}
+
+.mf-modal-vendor-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 11.8px;
+}
+
+.mf-modal-vendor-links a {
+  color: #e9f5eb !important;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: color 0.2s ease;
+}
+
+.mf-modal-vendor-links a i {
+  color: #ffe382;
+}
+
+.mf-modal-vendor-links a:hover {
+  color: #ffe382 !important;
+}
+
+@media (max-width: 576px) {
+  .mf-vendor-card-top {
+    align-items: flex-start;
+  }
+
+  .mf-vendor-badge-crest {
+    width: 48px;
+    height: 48px;
+    font-size: 13px;
+  }
+
+  .mf-vendor-name {
+    font-size: 18px;
+  }
+}
+
+/* ==========================================================================
+   7. MUSLIMAH FAIR 2026 â€” DEDICATED EXHIBITORS DIRECTORY (vendors.php)
+   ========================================================================== */
+.mf-dir-live-badge {
+  background: rgba(11, 83, 37, 0.1);
+  border: 1px solid rgba(11, 83, 37, 0.22);
+  color: var(--mlc-primary-emerald);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.mf-quick-cat-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mf-quick-cat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #ffffff;
+  border: 1px solid #d9e6dc;
+  color: #1e3b28 !important;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.mf-quick-cat-pill i {
+  color: #5b1478;
+  font-size: 10.5px;
+}
+
+.mf-quick-cat-pill:hover {
+  background: var(--mlc-primary-emerald);
+  border-color: var(--mlc-primary-emerald);
+  color: #ffffff !important;
+}
+
+.mf-quick-cat-pill:hover i {
+  color: #ffe382;
+}
+
+/* Top Countdown & Stats Bar on vendors.php */
+.mf-dir-hero-card {
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 26px;
+  border: 1px solid #dfece2;
+  box-shadow: 0 14px 36px rgba(11, 83, 37, 0.07);
+}
+
+.mf-dir-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.mf-dir-stat-box {
+  background: #f4faf5;
+  border: 1px solid #dfece2;
+  border-radius: 14px;
+  padding: 12px 10px;
+  text-align: center;
+}
+
+.mf-dir-stat-box strong {
+  display: block;
+  font-family: var(--tl-ff-heading);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--mlc-primary-emerald);
+  line-height: 1.15;
+}
+
+.mf-dir-stat-box span {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: #5a6c61;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin-top: 3px;
+}
+
+/* Featured Spotlight Flyer Thumbnail */
+.mf-spotlight-thumb {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid rgba(243, 214, 120, 0.65);
+  background: #14081f;
+}
+
+.mf-spotlight-thumb img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.mf-spotlight-thumb:hover img {
+  transform: scale(1.03);
+}
+
+.mf-spotlight-zoom {
+  display: block;
+  background: rgba(6, 47, 21, 0.92);
+  color: #ffe382;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-align: center;
+  padding: 6px 8px;
+}
+
+/* Directory Search Input */
+.mf-dir-search-wrap {
+  position: relative;
+  max-width: 420px;
+  width: 100%;
+}
+
+.mf-dir-search-icon {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--mlc-primary-emerald);
+  font-size: 15px;
+  pointer-events: none;
+}
+
+.mf-dir-search-input {
+  width: 100%;
+  height: 50px;
+  padding: 10px 44px 10px 46px;
+  border-radius: 999px;
+  border: 1.5px solid #cde0d2;
+  background: #ffffff;
+  color: #162b1d;
+  font-size: 14.5px;
+  box-shadow: 0 6px 18px rgba(11, 83, 37, 0.05);
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.mf-dir-search-input:focus {
+  border-color: var(--mlc-primary-emerald);
+  box-shadow: 0 8px 22px rgba(11, 83, 37, 0.14);
+}
+
+.mf-dir-search-clear {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #edf4ef;
+  color: #365040;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.mf-dir-search-clear:hover {
+  background: var(--mlc-accent-red);
+  color: #ffffff;
+}
+
+/* Filter Pills Bar */
+.mf-dir-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.mf-dir-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  border: 1.5px solid #d5e5d9;
+  color: #264231;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 9px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.mf-dir-filter-btn:hover {
+  border-color: var(--mlc-primary-emerald);
+  color: var(--mlc-primary-emerald);
+  transform: translateY(-1px);
+}
+
+.mf-dir-filter-btn.active {
+  background: linear-gradient(135deg, #0B5325, #063918);
+  border-color: #0B5325;
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(11, 83, 37, 0.22);
+}
+
+.mf-dir-count {
+  background: rgba(11, 83, 37, 0.1);
+  color: var(--mlc-primary-emerald);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.mf-dir-filter-btn.active .mf-dir-count {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffe382;
+}
+
+/* Tier 2 Sleek Brand Directory Cards */
+.mf-dir-card {
+  height: 100%;
+  background: #ffffff;
+  border: 1px solid #dfece2;
+  border-radius: 18px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  box-shadow: 0 8px 24px rgba(11, 83, 37, 0.04);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.mf-dir-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--mlc-lime-green);
+  box-shadow: 0 16px 34px rgba(11, 83, 37, 0.1);
+}
+
+.mf-dir-card.is-featured {
+  border: 2px solid #d4af37;
+  background: linear-gradient(180deg, #fffdf7 0%, #ffffff 100%);
+}
+
+.mf-dir-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.mf-dir-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  font-family: var(--tl-ff-heading);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #ffffff;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+}
+
+/* Category-coded Monogram Avatar Gradients */
+.mf-avatar-fashion     { background: linear-gradient(135deg, #5b1478, #8c28a8); }
+.mf-avatar-food        { background: linear-gradient(135deg, #0B5325, #2e8540); }
+.mf-avatar-fragrance   { background: linear-gradient(135deg, #8a5a00, #c8961e); }
+.mf-avatar-books       { background: linear-gradient(135deg, #164e63, #0e7490); }
+.mf-avatar-accessories { background: linear-gradient(135deg, #9f1239, #be185d); }
+.mf-avatar-lifestyle   { background: linear-gradient(135deg, #1f3a3d, #2d6a4f); }
+
+.mf-dir-head-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.mf-dir-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.mf-dir-cat-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.mf-cat-fashion     { background: rgba(91, 20, 120, 0.1);  color: #5b1478; }
+.mf-cat-food        { background: rgba(11, 83, 37, 0.1);   color: #0B5325; }
+.mf-cat-fragrance   { background: rgba(180, 130, 15, 0.14); color: #855800; }
+.mf-cat-books       { background: rgba(14, 116, 144, 0.12); color: #0e6078; }
+.mf-cat-accessories { background: rgba(190, 24, 93, 0.1);  color: #9f1239; }
+.mf-cat-lifestyle   { background: rgba(31, 58, 61, 0.11);  color: #1f3a3d; }
+
+.mf-dir-tag-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #f1f5f2;
+  color: #56685d;
+  border: 1px solid #dde8df;
+}
+
+.mf-dir-tag-badge.has-tag {
+  background: #eef8eb;
+  color: var(--mlc-primary-emerald);
+  border-color: rgba(130, 195, 65, 0.5);
+}
+
+.mf-dir-brand-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0c2c18;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.mf-dir-card-body {
+  background: #f7fbf8;
+  border: 1px solid #e6f0e8;
+  border-radius: 12px;
+  padding: 12px 14px;
+  flex: 1;
+}
+
+.mf-dir-product-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #6b7d72;
+  margin-bottom: 4px;
+}
+
+.mf-dir-product-text {
+  font-size: 14px;
+  font-weight: 500;
+  color: #1f3426;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.mf-dir-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid #edf4ee;
+  font-size: 12px;
+}
+
+.mf-dir-fair-note {
+  color: #6b7d72;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.mf-dir-claim-link {
+  color: var(--mlc-primary-emerald) !important;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  transition: color 0.2s ease;
+}
+
+.mf-dir-claim-link:hover {
+  color: #5b1478 !important;
+}
+
+.mf-dir-contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: 100%;
+}
+
+.mf-dir-mini-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #eef7f0;
+  border: 1px solid #cde4d2;
+  color: var(--mlc-primary-forest) !important;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.mf-dir-mini-link:hover {
+  background: var(--mlc-primary-emerald);
+  border-color: var(--mlc-primary-emerald);
+  color: #ffffff !important;
+}
+
+.mf-dir-flyer-link {
+  background: rgba(91, 20, 120, 0.1);
+  border-color: rgba(91, 20, 120, 0.25);
+  color: #5b1478 !important;
+}
+
+.mf-dir-flyer-link:hover {
+  background: #5b1478;
+  border-color: #5b1478;
+  color: #ffffff !important;
+}
+
+.mf-dir-bottom-cta {
+  background: linear-gradient(135deg, #062f15 0%, #0B5325 55%, #4b0f66 100%);
+  border: 2px solid rgba(243, 214, 120, 0.55);
+  border-radius: 22px;
+  padding: 36px 32px;
+  box-shadow: 0 20px 50px rgba(6, 47, 21, 0.22);
+}
+
+@media (max-width: 767px) {
+  .mf-dir-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .mf-dir-hero-card {
+    padding: 18px 16px;
+  }
+
+  .mf-dir-bottom-cta {
+    padding: 26px 20px;
+  }
+}
+
+
+
+

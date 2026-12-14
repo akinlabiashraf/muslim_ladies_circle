@@ -40,7 +40,8 @@ $page_title = isset($page_titles[$current_page]) ? $page_titles[$current_page] :
     <link rel="stylesheet" href="assets/css/twentytwenty.min.css">
     <link rel="stylesheet" href="assets/css/swiper.min.css">
     <link rel="stylesheet" href="assets/css/main.css">
-    <link rel="stylesheet" href="assets/css/custom.css?v=2.7">
+    <link rel="stylesheet" href="assets/css/custom.css?v=2.8">
+    <link rel="stylesheet" href="assets/css/muslimah-fair.css?v=1.0">
 </head>
 
 <body>
