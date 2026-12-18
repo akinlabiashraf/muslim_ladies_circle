@@ -105,7 +105,7 @@
     <script src="assets/js/banner-process.js"></script>
     <script src="assets/js/contact.js"></script>
     <script src="assets/js/main.js"></script>
-    <script src="assets/js/muslimah-fair-countdown.js?v=1.2"></script>
+    <script src="assets/js/muslimah-fair-countdown.js?v=1.4"></script>
     <script>
         // Custom interactive script for Clipboard copy
         function copyToClipboard(text, btnId) {

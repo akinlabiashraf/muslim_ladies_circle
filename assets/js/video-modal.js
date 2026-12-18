@@ -216,8 +216,8 @@
         var fairOverlay = document.getElementById("mlcFairModalOverlay");
         if (fairOverlay) {
             try {
-                if (localStorage.getItem("mlc_fair_2026_never_show") !== "true" &&
-                    sessionStorage.getItem("mlc_fair_2026_session_viewed") !== "true" &&
+                if (localStorage.getItem("mlc_fair_2026_live_video_never_show") !== "true" &&
+                    sessionStorage.getItem("mlc_fair_2026_live_video_session_viewed") !== "true" &&
                     Date.now() <= new Date("2026-12-19T18:00:00+01:00").getTime()) {
                     return;
                 }

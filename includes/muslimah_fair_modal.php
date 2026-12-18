@@ -1,8 +1,8 @@
 <!-- ==========================================================
-     Muslimah Fair 2026 — Live Countdown Event Modal & Trigger
+     Muslimah Fair 2026 — LIVE Event Video Modal & Trigger
      ========================================================== -->
 <div id="mlcFairModalOverlay" class="mf-modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="mlcFairModalTitle">
-    <div class="mf-modal-dialog">
+    <div class="mf-modal-dialog mf-modal-dialog-video">
         <!-- Decorative Top Brand Strip -->
         <div class="mf-modal-top-accent"></div>
 
@@ -11,64 +11,54 @@
             <i class="fa-solid fa-xmark"></i>
         </button>
 
-        <div class="mf-modal-grid">
-            <!-- Left Panel: Official Flyer Showcase -->
-            <div class="mf-modal-flyer-col">
-                <div class="mf-modal-flyer-frame">
-                    <span class="mf-flyer-ribbon">
-                        <i class="fa-solid fa-store"></i> 60 Vendors • Free Entry
+        <div class="mf-modal-grid mf-modal-grid-video">
+            <!-- Left Panel: LIVE Opening Day Vertical Reel Video -->
+            <div class="mf-modal-flyer-col mf-modal-video-col">
+                <div class="mf-modal-video-frame">
+                    <span class="mf-flyer-ribbon mf-ribbon-live">
+                        <span class="mf-ribbon-live-dot"></span> LIVE NOW • 60 Vendors
                     </span>
-                    <a href="assets/img/mlc/muslimah-fair-2026-flyer.jpg?v=2" class="venobox" data-gall="fair-modal-flyer" title="Muslimah Fair 2026 Official Flyer">
-                        <img src="assets/img/mlc/muslimah-fair-2026-flyer.jpg?v=2" alt="Muslimah Fair 2026 Official Flyer - Muslim Ladies Circle" class="mf-modal-flyer-img">
-                    </a>
-                    <div class="mf-flyer-zoom-hint">
-                        <i class="fa-regular fa-magnifying-glass-plus"></i> Tap flyer to enlarge
-                    </div>
+
+                    <video id="mlcFairLiveVideo"
+                           class="mf-modal-video-player"
+                           playsinline
+                           webkit-playsinline
+                           muted
+                           loop
+                           controls
+                           preload="metadata"
+                           poster="assets/img/mlc/muslimah-fair-2026-flyer.jpg?v=2">
+                        <source src="assets/video/muslimah-fair-live.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+
+                    <!-- Floating Tap-for-Sound Control -->
+                    <button type="button" id="mlcFairAudioToggleBtn" class="mf-video-audio-btn" aria-label="Toggle Video Sound">
+                        <i class="fa-solid fa-volume-xmark" id="mlcFairAudioIcon"></i>
+                        <span id="mlcFairAudioText">Tap for Sound</span>
+                    </button>
                 </div>
             </div>
 
-            <!-- Right Panel: Live Countdown & Press Highlights -->
+            <!-- Right Panel: Live Event Announcement, Countdown & Details -->
             <div class="mf-modal-info-col">
-                <div class="mf-live-pill">
+                <div class="mf-live-pill mf-live-pill-now">
                     <span class="mf-pulse-dot"></span>
-                    <span>Featured Event • Dec 18–19, 2026</span>
+                    <span>Happening Live Today • Dec 18–19, 2026</span>
                 </div>
 
                 <h2 id="mlcFairModalTitle" class="mf-modal-heading">
-                    Muslim Ladies Circle to Bring <span>60 Vendors</span> Under One Roof at Muslimah Fair 2026
+                    The Wait Is Over — <span>Muslimah Fair 2026</span> Is Live Now!
                 </h2>
 
-                <!-- Live Countdown Widget -->
-                <div class="mf-countdown-box mf-countdown-modal" data-mf-countdown>
-                    <div class="mf-countdown-status" data-mf-status>
-                        Countdown to Opening Day • Dec 18, 2026 (10:00 AM WAT)
-                    </div>
-                    <div class="mf-countdown-grid" data-mf-grid>
-                        <div class="mf-time-unit">
-                            <span class="mf-time-value" data-mf-days>00</span>
-                            <span class="mf-time-label">Days</span>
-                        </div>
-                        <div class="mf-time-sep" aria-hidden="true">:</div>
-                        <div class="mf-time-unit">
-                            <span class="mf-time-value" data-mf-hours>00</span>
-                            <span class="mf-time-label">Hours</span>
-                        </div>
-                        <div class="mf-time-sep" aria-hidden="true">:</div>
-                        <div class="mf-time-unit">
-                            <span class="mf-time-value" data-mf-minutes>00</span>
-                            <span class="mf-time-label">Mins</span>
-                        </div>
-                        <div class="mf-time-sep" aria-hidden="true">:</div>
-                        <div class="mf-time-unit mf-time-unit-sec">
-                            <span class="mf-time-value" data-mf-seconds>00</span>
-                            <span class="mf-time-label">Secs</span>
-                        </div>
-                    </div>
-                </div>
+                <p class="mf-modal-live-lead">
+                    <i class="fa-solid fa-location-dot"></i>
+                    Happening live at <strong>Crescent Schools, 1004 Estate, Victoria Island, Lagos</strong> (10:00 AM – 6:00 PM) — <strong>Free Entry for the Whole Family!</strong>
+                </p>
 
-                <!-- Event Press Excerpt -->
+                <!-- Event Live Description -->
                 <p class="mf-modal-excerpt">
-                    From modest fashion, clothing and beauty products to educational materials, perfumes, handmade crafts, food and lifestyle services, the two-day fair will provide a platform for entrepreneurs to showcase their brands, access business mentorship and connect with potential customers, <em>Muslim News</em> reports.
+                    Doors are officially open! Step in today and tomorrow to shop from <strong>60 curated vendors under one roof</strong> — modest fashion, abayas, beauty &amp; skincare, perfumes, Islamic books, handmade crafts, delicious halal food &amp; lifestyle — plus networking and exclusive fair discounts.
                 </p>
 
                 <!-- Key Event Meta Grid -->
@@ -76,14 +66,14 @@
                     <div class="mf-meta-item">
                         <span class="mf-meta-icon"><i class="fa-regular fa-calendar-days"></i></span>
                         <div>
-                            <small>Date</small>
-                            <strong>Fri 18th &amp; Sat 19th Dec 2026</strong>
+                            <small>Dates</small>
+                            <strong>Today (Fri 18th) &amp; Sat 19th Dec</strong>
                         </div>
                     </div>
                     <div class="mf-meta-item">
                         <span class="mf-meta-icon"><i class="fa-regular fa-clock"></i></span>
                         <div>
-                            <small>Time</small>
+                            <small>Hours</small>
                             <strong>10:00 AM – 6:00 PM Daily</strong>
                         </div>
                     </div>
@@ -91,7 +81,7 @@
                         <span class="mf-meta-icon"><i class="fa-solid fa-location-dot"></i></span>
                         <div>
                             <small>Venue</small>
-                            <strong>Crescent Schools, 1004 Estate, VI, Lagos</strong>
+                            <strong>Crescent Schools, 1004 Estate, VI</strong>
                         </div>
                     </div>
                     <div class="mf-meta-item">
@@ -118,13 +108,13 @@
                 <!-- Action CTAs -->
                 <div class="mf-modal-actions">
                     <a href="vendors.php" class="mf-btn mf-btn-emerald">
-                        <i class="fa-solid fa-shop"></i> Browse 35+ Vendors
+                        <i class="fa-solid fa-shop"></i> Explore 35+ Vendors
                     </a>
                     <a href="https://muslimnews.com.ng/2026/12/12/muslim-ladies-circle-to-bring-60-vendors-under-one-roof-at-muslimah-fair-2026/" target="_blank" rel="noopener noreferrer" class="mf-btn mf-btn-crimson">
                         <i class="fa-regular fa-newspaper"></i> Muslim News Report <i class="fa-solid fa-arrow-up-right-from-square"></i>
                     </a>
                     <a href="blog-details.php" class="mf-btn mf-btn-outline">
-                        <i class="fa-solid fa-circle-info"></i> Event Details
+                        <i class="fa-solid fa-circle-info"></i> Event Guide
                     </a>
                 </div>
 
@@ -148,13 +138,13 @@
     </div>
 </div>
 
-<!-- Floating Muslimah Fair 2026 Live Countdown Pill -->
-<button type="button" id="mlcFloatingFairTrigger" class="mf-floating-trigger" aria-label="View Muslimah Fair 2026 Countdown" title="Muslimah Fair 2026 Live Countdown">
+<!-- Floating Muslimah Fair 2026 Live Pill -->
+<button type="button" id="mlcFloatingFairTrigger" class="mf-floating-trigger" aria-label="Watch Muslimah Fair 2026 Live Event Video" title="Muslimah Fair 2026 — Happening Live Now!">
     <span class="mf-floating-badge-icon">
-        <i class="fa-solid fa-bag-shopping"></i>
+        <i class="fa-solid fa-play"></i>
     </span>
     <span class="mf-floating-text">
         <span class="mf-floating-title">Muslimah Fair 2026</span>
-        <span class="mf-floating-timer" id="mlcFairMiniTimer">Countdown...</span>
+        <span class="mf-floating-timer" id="mlcFairMiniTimer">LIVE NOW • Watch Video</span>
     </span>
 </button>

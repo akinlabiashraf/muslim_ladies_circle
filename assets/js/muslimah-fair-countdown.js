@@ -1,7 +1,6 @@
 /**
- * Muslimah Fair 2026 — Live Countdown Engine & Event Modal Controller
- * Counts down in Days, Hours, Minutes, and Seconds to:
- * Friday, 18th December 2026 at 10:00 AM WAT (Africa/Lagos, UTC+1)
+ * Muslimah Fair 2026 — Live Countdown Engine & Event Video Modal Controller
+ * Schedule: Friday, Dec 18, 2026 (10:00 AM WAT) through Saturday, Dec 19, 2026 (6:00 PM WAT)
  */
 (function () {
     "use strict";
@@ -10,8 +9,9 @@
     var EVENT_START = new Date("2026-12-18T10:00:00+01:00").getTime();
     var EVENT_END = new Date("2026-12-19T18:00:00+01:00").getTime();
 
-    var STORAGE_KEY_SESSION = "mlc_fair_2026_session_viewed";
-    var STORAGE_KEY_NEVER = "mlc_fair_2026_never_show";
+    // Fresh storage keys for Opening Day LIVE video modal so returning visitors see the new live announcement
+    var STORAGE_KEY_SESSION = "mlc_fair_2026_live_video_session_viewed";
+    var STORAGE_KEY_NEVER = "mlc_fair_2026_live_video_never_show";
 
     function padZero(num) {
         return num < 10 ? "0" + num : String(num);
@@ -34,7 +34,6 @@
                 if (secsEl.textContent !== newSec) {
                     secsEl.textContent = newSec;
                     secsEl.classList.remove("mf-tick");
-                    // Trigger reflow for crisp micro-animation
                     void secsEl.offsetWidth;
                     secsEl.classList.add("mf-tick");
                 }
@@ -45,26 +44,21 @@
             }
             if (gridEl) gridEl.style.display = "";
         } else if (state.mode === "live") {
-            if (daysEl) daysEl.textContent = "00";
-            if (hoursEl) hoursEl.textContent = padZero(state.hours);
-            if (minsEl) minsEl.textContent = padZero(state.minutes);
-            if (secsEl) secsEl.textContent = padZero(state.seconds);
             if (statusEl) {
-                statusEl.innerHTML = '<i class="fa-solid fa-circle-dot"></i> HAPPENING LIVE NOW AT CRESCENT SCHOOLS, 1004 ESTATE, VI — FREE ENTRY!';
+                statusEl.innerHTML = '<i class="fa-solid fa-circle-dot"></i> HAPPENING LIVE NOW — DEC 18–19 (10:00 AM – 6:00 PM) • FREE ENTRY FOR ALL!';
                 statusEl.classList.add("is-live");
                 statusEl.classList.remove("is-ended");
+                statusEl.style.marginBottom = "0";
             }
-            if (gridEl) gridEl.style.display = "";
+            if (gridEl) gridEl.style.display = "none";
         } else {
-            if (daysEl) daysEl.textContent = "00";
-            if (hoursEl) hoursEl.textContent = "00";
-            if (minsEl) minsEl.textContent = "00";
-            if (secsEl) secsEl.textContent = "00";
             if (statusEl) {
                 statusEl.innerHTML = '<i class="fa-solid fa-circle-check"></i> Muslimah Fair 2026 Successfully Held — Thank You for Attending!';
                 statusEl.classList.add("is-ended");
                 statusEl.classList.remove("is-live");
+                statusEl.style.marginBottom = "0";
             }
+            if (gridEl) gridEl.style.display = "none";
         }
     }
 
@@ -83,8 +77,8 @@
             var remaining = EVENT_END - now;
             return {
                 mode: "live",
-                days: 0,
-                hours: Math.floor(remaining / (1000 * 60 * 60)),
+                days: Math.floor(remaining / (1000 * 60 * 60 * 24)),
+                hours: Math.floor((remaining / (1000 * 60 * 60)) % 24),
                 minutes: Math.floor((remaining / (1000 * 60)) % 60),
                 seconds: Math.floor((remaining / 1000) % 60)
             };
@@ -105,7 +99,7 @@
         if (state.mode === "upcoming") {
             miniEl.textContent = padZero(state.days) + "d " + padZero(state.hours) + "h " + padZero(state.minutes) + "m " + padZero(state.seconds) + "s";
         } else if (state.mode === "live") {
-            miniEl.textContent = "LIVE NOW • FREE ENTRY";
+            miniEl.textContent = "LIVE NOW • Watch Video";
         } else {
             miniEl.textContent = "Event Highlights";
         }
@@ -125,7 +119,7 @@
     setInterval(tickAllCountdowns, 1000);
 
     // ==============================================
-    // Muslimah Fair 2026 Modal Controller
+    // Muslimah Fair 2026 Live Event Video Modal
     // ==============================================
     var overlay = document.getElementById("mlcFairModalOverlay");
     if (!overlay) return;
@@ -135,6 +129,10 @@
     var dontShowCheckbox = document.getElementById("mlcFairDontShowCheckbox");
     var floatingTrigger = document.getElementById("mlcFloatingFairTrigger");
     var openTriggers = document.querySelectorAll(".mlc-open-fair-modal");
+    var liveVideo = document.getElementById("mlcFairLiveVideo");
+    var audioToggleBtn = document.getElementById("mlcFairAudioToggleBtn");
+    var audioIcon = document.getElementById("mlcFairAudioIcon");
+    var audioText = document.getElementById("mlcFairAudioText");
 
     // Guarantee modal & floating trigger live directly under <body> so GSAP ScrollSmoother transforms never break position:fixed
     if (overlay.parentElement !== document.body) {
@@ -145,6 +143,19 @@
     }
 
     var isFairModalOpen = false;
+
+    function updateFairAudioUI() {
+        if (!liveVideo || !audioToggleBtn) return;
+        if (liveVideo.muted) {
+            if (audioIcon) audioIcon.className = "fa-solid fa-volume-xmark";
+            if (audioText) audioText.textContent = "Tap for Sound";
+            audioToggleBtn.classList.remove("is-unmuted");
+        } else {
+            if (audioIcon) audioIcon.className = "fa-solid fa-volume-high";
+            if (audioText) audioText.textContent = "Sound On";
+            audioToggleBtn.classList.add("is-unmuted");
+        }
+    }
 
     function setSmootherPaused(paused) {
         try {
@@ -169,7 +180,7 @@
         document.body.style.paddingRight = "";
     }
 
-    function openFairModal() {
+    function openFairModal(isAutoLaunch) {
         if (isFairModalOpen) return;
         // Failsafe: never open or lock scroll if modal stylesheet hasn't loaded
         if (window.getComputedStyle(overlay).position !== "fixed") {
@@ -188,11 +199,29 @@
         overlay.classList.remove("is-closing");
         overlay.classList.add("is-open");
         overlay.setAttribute("aria-hidden", "false");
+
+        if (liveVideo) {
+            liveVideo.muted = !!isAutoLaunch;
+            updateFairAudioUI();
+            var playPromise = liveVideo.play();
+            if (playPromise !== undefined) {
+                playPromise.catch(function () {
+                    // Fallback to muted autoplay if browser blocks unmuted playback
+                    liveVideo.muted = true;
+                    updateFairAudioUI();
+                    liveVideo.play().catch(function () {});
+                });
+            }
+        }
     }
 
     function closeFairModal() {
         if (!isFairModalOpen) return;
         isFairModalOpen = false;
+
+        if (liveVideo) {
+            liveVideo.pause();
+        }
 
         try {
             sessionStorage.setItem(STORAGE_KEY_SESSION, "true");
@@ -213,6 +242,19 @@
         }, 320);
     }
 
+    if (audioToggleBtn && liveVideo) {
+        audioToggleBtn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            liveVideo.muted = !liveVideo.muted;
+            if (!liveVideo.muted) {
+                liveVideo.volume = 1.0;
+                liveVideo.play().catch(function () {});
+            }
+            updateFairAudioUI();
+        });
+        liveVideo.addEventListener("volumechange", updateFairAudioUI);
+    }
+
     if (closeBtn) closeBtn.addEventListener("click", closeFairModal);
     if (dismissBtn) dismissBtn.addEventListener("click", closeFairModal);
 
@@ -230,18 +272,18 @@
 
     if (floatingTrigger) {
         floatingTrigger.addEventListener("click", function () {
-            openFairModal();
+            openFairModal(false);
         });
     }
 
     for (var j = 0; j < openTriggers.length; j++) {
         openTriggers[j].addEventListener("click", function (e) {
             e.preventDefault();
-            openFairModal();
+            openFairModal(false);
         });
     }
 
-    // Expose helper globally for clean coordination
+    // Expose helper globally for clean coordination with Welcome Video Modal
     window.mlcFairModalShouldAutoLaunch = function () {
         if (Date.now() > EVENT_END) return false;
         try {
@@ -254,7 +296,7 @@
     function checkFairAutoLaunch() {
         if (!window.mlcFairModalShouldAutoLaunch()) return;
         setTimeout(function () {
-            openFairModal();
+            openFairModal(true);
         }, 1200);
     }
 
