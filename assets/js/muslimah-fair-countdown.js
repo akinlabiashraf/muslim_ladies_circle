@@ -242,7 +242,8 @@
         }, 320);
     }
 
-    if (audioToggleBtn && liveVideo) {
+    if (audioToggleBtn && liveVideo && !audioToggleBtn.dataset.inlineBound) {
+        audioToggleBtn.dataset.inlineBound = "1";
         audioToggleBtn.addEventListener("click", function (e) {
             e.stopPropagation();
             liveVideo.muted = !liveVideo.muted;
