@@ -21,6 +21,9 @@
                                             </div>
                                             <div class="antra-btn d-flex flex-wrap align-items-center gap-2" data-animation="antra-fadeInUp" data-delay="1200ms" data-duration="1400ms">
                                                 <a href="about.php" class="tl-primary-btn white-btn">Our History & Legacy <span class="icon"><i class="fa-regular fa-arrow-right"></i></span></a>
+                                                <a href="gallery.php?category=muslimah-fair" class="tl-primary-btn" style="background: linear-gradient(135deg, #A00000, #c21212); border: 1.5px solid #f3d678; color: #fff;">
+                                                    Muslimah Fair Photos <span class="icon" style="background: #f3d678; color: #1c0b2b;"><i class="fa-solid fa-camera"></i></span>
+                                                </a>
                                                 <button type="button" class="tl-primary-btn mlc-open-video-btn" style="background: rgba(255, 255, 255, 0.18); backdrop-filter: blur(6px); border: 1.5px solid rgba(255, 255, 255, 0.4); color: #fff;">
                                                     Watch Video <span class="icon" style="background: var(--mlc-lime-green); color: #041B0B;"><i class="fa-solid fa-play"></i></span>
                                                 </button>
@@ -114,7 +117,91 @@
         </section>
         <!-- ./ Hero Slider Section -->
 
-        <!-- 1B. Featured Flagship Event: Muslimah Fair 2026 Live Countdown Showcase -->
+        <!-- 1B. Featured Flagship Event Recap & Official Photo Gallery Spotlight: Muslimah Fair 2026 -->
+        <style>
+            .mf-home-photo-mosaic {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 10px;
+                margin: 16px 0 18px;
+            }
+            .mf-home-mosaic-item {
+                position: relative;
+                aspect-ratio: 4 / 3;
+                border-radius: 14px;
+                overflow: hidden;
+                border: 2px solid #dfece2;
+                background: #062f15;
+                display: block;
+                box-shadow: 0 6px 16px rgba(11, 83, 37, 0.1);
+            }
+            .mf-home-mosaic-item img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center 20%;
+                display: block;
+                transition: transform 0.35s ease;
+            }
+            .mf-home-mosaic-item:hover img {
+                transform: scale(1.07);
+            }
+            .mf-home-mosaic-more {
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(135deg, rgba(6, 47, 21, 0.84), rgba(75, 15, 102, 0.86));
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+                padding: 10px;
+                color: #ffffff;
+                transition: background 0.25s ease;
+            }
+            .mf-home-mosaic-more strong {
+                font-family: var(--tl-ff-heading);
+                font-size: 22px;
+                color: #ffe382;
+                line-height: 1.1;
+            }
+            .mf-home-mosaic-more span {
+                font-size: 11.5px;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                margin-top: 4px;
+            }
+            .mf-home-mosaic-item:hover .mf-home-mosaic-more {
+                background: linear-gradient(135deg, rgba(160, 0, 0, 0.88), rgba(75, 15, 102, 0.9));
+            }
+            .mf-marquee-event-cta {
+                position: relative;
+                z-index: 5;
+                text-align: center;
+                padding: 0 15px 38px;
+            }
+            .mf-marquee-pill {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                background: rgba(11, 83, 37, 0.09);
+                border: 1px solid rgba(11, 83, 37, 0.22);
+                color: #0B5325;
+                font-size: 12px;
+                font-weight: 700;
+                letter-spacing: 0.6px;
+                text-transform: uppercase;
+                padding: 6px 14px;
+                border-radius: 999px;
+                margin-bottom: 12px;
+            }
+            @media (max-width: 576px) {
+                .mf-home-photo-mosaic {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+            }
+        </style>
         <section class="mf-showcase-section pt-90 pb-90" id="muslimah-fair-2026">
             <div class="container container-2">
                 <div class="mf-showcase-wrapper">
@@ -122,7 +209,7 @@
                     <div class="mf-showcase-top-bar">
                         <div class="mf-showcase-top-label">
                             <span class="mf-pulse-dot" style="background: #ffe382;"></span>
-                            <span>Flagship Community Event • 60 Vendors Under One Roof</span>
+                            <span>Event Recap &amp; Official Photo Gallery • 50+ Photos &amp; Videos Live</span>
                         </div>
                         <span class="mf-showcase-top-pr">
                             <i class="fa-solid fa-bullhorn" style="color: #ffe382; margin-right: 5px;"></i> Powered by Rawshield PR Media
@@ -132,127 +219,106 @@
                     <!-- Main Showcase Content -->
                     <div class="mf-showcase-body">
                         <div class="row align-items-center g-4 g-lg-5">
-                            <!-- Left Column: Crisp Official Event Flyer -->
+                            <!-- Left Column: Official Event Flyer + Gallery CTA -->
                             <div class="col-lg-5">
                                 <div class="mf-flyer-showcase-card">
                                     <span class="mf-flyer-ribbon">
-                                        <i class="fa-solid fa-store"></i> 60 Vendors • Free Entry
+                                        <i class="fa-solid fa-camera-retro"></i> 50+ Event Photos Live
                                     </span>
-                                    <a href="assets/img/mlc/muslimah-fair-2026-flyer.jpg?v=2" class="venobox" data-gall="home-fair-flyer" title="Muslimah Fair 2026 Official Flyer">
-                                        <img src="assets/img/mlc/muslimah-fair-2026-flyer.jpg?v=2" alt="Muslimah Fair 2026 - Muslim Ladies Circle Official Event Flyer">
+                                    <a href="gallery.php?category=muslimah-fair" title="Explore Muslimah Fair 2026 Official Photo Gallery">
+                                        <img src="assets/img/mlc/muslimah-fair-2026-flyer.jpg?v=2" alt="Muslimah Fair 2026 - Muslim Ladies Circle Official Event Highlights">
                                     </a>
                                     <div class="mf-flyer-zoom-hint">
-                                        <i class="fa-regular fa-magnifying-glass-plus"></i> Click flyer to view full resolution
+                                        <a href="gallery.php?category=muslimah-fair" style="color: #ffe382; font-weight: 700; text-decoration: none;">
+                                            <i class="fa-solid fa-images"></i> Tap here to browse all 50+ Muslimah Fair 2026 photos &amp; videos &rarr;
+                                        </a>
                                     </div>
                                 </div>
                             </div>
 
-                            <!-- Right Column: Live Countdown, Story & Details -->
+                            <!-- Right Column: Event Recap, 6-Photo Mosaic Preview & Gallery CTAs -->
                             <div class="col-lg-7">
-                                <div class="mf-live-pill mb-15">
+                                <div class="mf-live-pill mb-15" style="background: rgba(160, 0, 0, 0.09); border-color: rgba(160, 0, 0, 0.24); color: #A00000;">
                                     <span class="mf-pulse-dot"></span>
-                                    <span>Muslim News Spotlight • Dec 18–19, 2026</span>
+                                    <span>New Event Gallery • Dec 18–19, 2026 Highlights</span>
                                 </div>
 
-                                <h2 style="color: #0b2d18; font-size: 32px; font-weight: 700; line-height: 1.25; margin-bottom: 16px;">
-                                    Muslim Ladies Circle to Bring <span style="color: #5b1478;">60 Vendors</span> Under One Roof at Muslimah Fair 2026
+                                <h2 style="color: #0b2d18; font-size: 32px; font-weight: 700; line-height: 1.25; margin-bottom: 14px;">
+                                    Relive Muslimah Fair 2026 — <span style="color: #5b1478;">50+ Official Event Photos</span> Now Live in Our Gallery!
                                 </h2>
 
-                                <!-- Live Days / Hours / Minutes / Seconds Countdown -->
-                                <div class="mf-countdown-box mb-20" data-mf-countdown>
-                                    <div class="mf-countdown-status" data-mf-status>
-                                        Countdown to Opening Day • Dec 18, 2026 (10:00 AM WAT)
-                                    </div>
-                                    <div class="mf-countdown-grid" data-mf-grid>
-                                        <div class="mf-time-unit">
-                                            <span class="mf-time-value" data-mf-days>00</span>
-                                            <span class="mf-time-label">Days</span>
-                                        </div>
-                                        <div class="mf-time-sep" aria-hidden="true">:</div>
-                                        <div class="mf-time-unit">
-                                            <span class="mf-time-value" data-mf-hours>00</span>
-                                            <span class="mf-time-label">Hours</span>
-                                        </div>
-                                        <div class="mf-time-sep" aria-hidden="true">:</div>
-                                        <div class="mf-time-unit">
-                                            <span class="mf-time-value" data-mf-minutes>00</span>
-                                            <span class="mf-time-label">Minutes</span>
-                                        </div>
-                                        <div class="mf-time-sep" aria-hidden="true">:</div>
-                                        <div class="mf-time-unit mf-time-unit-sec">
-                                            <span class="mf-time-value" data-mf-seconds>00</span>
-                                            <span class="mf-time-label">Seconds</span>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <p style="font-size: 15.5px; line-height: 1.7; color: #374151; margin-bottom: 16px;">
-                                    From modest fashion, clothing and beauty products to educational materials, perfumes, handmade crafts, food and lifestyle services, the two-day fair will provide a platform for entrepreneurs to showcase their brands, access business mentorship and connect with potential customers, <strong>Muslim News</strong> reports.
+                                <p style="font-size: 15.5px; line-height: 1.7; color: #374151; margin-bottom: 12px;">
+                                    What a remarkable two-day gathering! Muslim Ladies Circle brought <strong>60 vendors under one roof</strong> at <strong>Crescent Schools, 1004 Estate, Victoria Island, Lagos</strong> — showcasing modest fashion, abayas, beauty &amp; skincare, perfumes, Islamic books &amp; games, handmade crafts, halal culinary delights, and sisterhood. Explore the captured moments in our dedicated event gallery!
                                 </p>
 
-                                <!-- Featured Fair Categories -->
-                                <div class="mf-category-chips">
-                                    <span class="mf-category-chip"><i class="fa-solid fa-shirt"></i> Modest Fashion &amp; Hijabs</span>
-                                    <span class="mf-category-chip"><i class="fa-solid fa-spa"></i> Beauty &amp; Skincare</span>
-                                    <span class="mf-category-chip"><i class="fa-solid fa-book-open"></i> Educational Materials</span>
-                                    <span class="mf-category-chip"><i class="fa-solid fa-gift"></i> Perfumes &amp; Crafts</span>
-                                    <span class="mf-category-chip"><i class="fa-solid fa-utensils"></i> Food &amp; Lifestyle</span>
-                                    <span class="mf-category-chip"><i class="fa-solid fa-briefcase"></i> Business Mentorship</span>
+                                <!-- 6-Photo Interactive Event Gallery Preview Mosaic -->
+                                <div class="mf-home-photo-mosaic">
+                                    <a href="assets/img/mlc/muslimah-fair-2026/mf2026-excos-at-the-event.jpg" class="mf-home-mosaic-item venobox" data-gall="home-mf-preview" title="MLC Executive Members at Muslimah Fair 2026">
+                                        <img src="assets/img/mlc/muslimah-fair-2026/mf2026-excos-at-the-event.jpg" alt="MLC Executive Members at Muslimah Fair 2026" loading="lazy">
+                                    </a>
+                                    <a href="assets/img/mlc/muslimah-fair-2026/mf2026-4-excos.jpg" class="mf-home-mosaic-item venobox" data-gall="home-mf-preview" title="Executive Council Sisters Under the Pavilion">
+                                        <img src="assets/img/mlc/muslimah-fair-2026/mf2026-4-excos.jpg" alt="Executive Council Sisters at Muslimah Fair 2026" loading="lazy">
+                                    </a>
+                                    <a href="assets/img/mlc/muslimah-fair-2026/mf2026-bag-vendors.jpg" class="mf-home-mosaic-item venobox" data-gall="home-mf-preview" title="Safryan Craft — Artisan Crochet Bags Showcase">
+                                        <img src="assets/img/mlc/muslimah-fair-2026/mf2026-bag-vendors.jpg" alt="Safryan Craft Bags at Muslimah Fair 2026" loading="lazy">
+                                    </a>
+                                    <a href="assets/img/mlc/muslimah-fair-2026/mf2026-games.jpg" class="mf-home-mosaic-item venobox" data-gall="home-mf-preview" title="Shades of Ramadan — Islamic Games & Journals">
+                                        <img src="assets/img/mlc/muslimah-fair-2026/mf2026-games.jpg" alt="Islamic Games and Books at Muslimah Fair 2026" loading="lazy">
+                                    </a>
+                                    <a href="assets/img/mlc/muslimah-fair-2026/mf2026-sister-hug-at-the-evnet.jpg" class="mf-home-mosaic-item venobox" data-gall="home-mf-preview" title="Joyful Sisterhood Embrace at the Fair">
+                                        <img src="assets/img/mlc/muslimah-fair-2026/mf2026-sister-hug-at-the-evnet.jpg" alt="Sisters Embracing at Muslimah Fair 2026" loading="lazy">
+                                    </a>
+                                    <a href="gallery.php?category=muslimah-fair" class="mf-home-mosaic-item" title="View All 50+ Muslimah Fair 2026 Photos & Videos">
+                                        <img src="assets/img/mlc/muslimah-fair-2026/mf2026-rashy-foods-stand.jpg" alt="View Full Muslimah Fair 2026 Gallery" loading="lazy">
+                                        <div class="mf-home-mosaic-more">
+                                            <strong>+45</strong>
+                                            <span>View Full Album &rarr;</span>
+                                        </div>
+                                    </a>
                                 </div>
 
-                                <!-- Key Info Grid -->
-                                <div class="mf-meta-grid mb-15">
+                                <!-- Key Recap Info Grid -->
+                                <div class="mf-meta-grid mb-20">
                                     <div class="mf-meta-item">
-                                        <span class="mf-meta-icon"><i class="fa-regular fa-calendar-days"></i></span>
+                                        <span class="mf-meta-icon"><i class="fa-solid fa-images"></i></span>
                                         <div>
-                                            <small>Event Dates</small>
-                                            <strong>Fri. 18th &amp; Sat. 19th December 2026</strong>
+                                            <small>Gallery Album</small>
+                                            <strong>50 Photos &amp; 2 Highlight Videos</strong>
                                         </div>
                                     </div>
                                     <div class="mf-meta-item">
-                                        <span class="mf-meta-icon"><i class="fa-regular fa-clock"></i></span>
+                                        <span class="mf-meta-icon"><i class="fa-regular fa-calendar-check"></i></span>
                                         <div>
-                                            <small>Time</small>
-                                            <strong>10:00 AM – 6:00 PM Daily</strong>
+                                            <small>Held On</small>
+                                            <strong>Fri. 18th &amp; Sat. 19th Dec 2026</strong>
                                         </div>
                                     </div>
                                     <div class="mf-meta-item">
                                         <span class="mf-meta-icon"><i class="fa-solid fa-location-dot"></i></span>
                                         <div>
                                             <small>Venue</small>
-                                            <strong>Crescent Schools, 1004 Estate, Victoria Island, Lagos</strong>
+                                            <strong>Crescent Schools, 1004 Estate, VI, Lagos</strong>
                                         </div>
                                     </div>
                                     <div class="mf-meta-item">
-                                        <span class="mf-meta-icon"><i class="fa-solid fa-ticket"></i></span>
+                                        <span class="mf-meta-icon"><i class="fa-solid fa-store"></i></span>
                                         <div>
-                                            <small>Admission</small>
-                                            <strong>Free Entry For All • Family Event</strong>
+                                            <small>Exhibitors</small>
+                                            <strong>60 Curated Vendors • Family Event</strong>
                                         </div>
                                     </div>
-                                </div>
-
-                                <!-- Why Attend Highlights -->
-                                <div class="mf-why-attend-box">
-                                    <div class="mf-why-attend-title"><i class="fa-solid fa-sparkles" style="margin-right: 6px;"></i> Why Attend Muslimah Fair 2026?</div>
-                                    <ul class="mf-why-attend-list">
-                                        <li><i class="fa-solid fa-circle-check"></i> Discover unique and affordable products</li>
-                                        <li><i class="fa-solid fa-circle-check"></i> Enjoy special discounts &amp; exclusive offers</li>
-                                        <li><i class="fa-solid fa-circle-check"></i> Network with like-minded sisters &amp; mentors</li>
-                                        <li><i class="fa-solid fa-circle-check"></i> Be part of an inspiring family community</li>
-                                    </ul>
                                 </div>
 
                                 <!-- CTA Buttons -->
                                 <div class="mf-modal-actions">
-                                    <a href="https://muslimnews.com.ng/2026/12/12/muslim-ladies-circle-to-bring-60-vendors-under-one-roof-at-muslimah-fair-2026/" target="_blank" rel="noopener noreferrer" class="mf-btn mf-btn-crimson">
-                                        <i class="fa-regular fa-newspaper"></i> Read Full Muslim News Report <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                    <a href="gallery.php?category=muslimah-fair" class="mf-btn mf-btn-crimson">
+                                        <i class="fa-solid fa-images"></i> View All 50+ Event Photos in Gallery <i class="fa-regular fa-arrow-right"></i>
                                     </a>
-                                    <a href="blog-details.php" class="mf-btn mf-btn-emerald">
-                                        <i class="fa-solid fa-circle-info"></i> Event Guide &amp; Details
+                                    <a href="vendors.php" class="mf-btn mf-btn-emerald">
+                                        <i class="fa-solid fa-shop"></i> Exhibitor Directory
                                     </a>
-                                    <a href="https://forms.gle/DiFZ2gF7gbGg7DkQ9" target="_blank" rel="noopener noreferrer" class="mf-btn mf-btn-outline">
-                                        <i class="fa-solid fa-store"></i> Book Vendor Stand
+                                    <a href="https://muslimnews.com.ng/2026/12/12/muslim-ladies-circle-to-bring-60-vendors-under-one-roof-at-muslimah-fair-2026/" target="_blank" rel="noopener noreferrer" class="mf-btn mf-btn-outline">
+                                        <i class="fa-regular fa-newspaper"></i> Muslim News Report <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                     </a>
                                 </div>
 
@@ -984,19 +1050,38 @@
         <!-- 14. Scrolling Visual Marquee Gallery Section -->
         <div class="gallary-section overflow-hidden">
             <div class="gallary-text"><span>gallery</span></div>
+            <div class="container mf-marquee-event-cta">
+                <div class="mf-marquee-pill">
+                    <i class="fa-solid fa-camera-retro"></i> New Album • Muslimah Fair 2026 Chronicles
+                </div>
+                <h2 style="color: #0b2d18; font-size: 34px; font-weight: 700; margin-bottom: 10px;">
+                    Muslimah Fair 2026 <span style="color: var(--mlc-lime-green);">Event Photos</span> &amp; MLC Gallery
+                </h2>
+                <p style="color: #55645b; max-width: 660px; margin: 0 auto 20px; font-size: 15px;">
+                    Browse 50+ newly uploaded photographs and highlight videos from our just-concluded Muslimah Fair 2026 alongside our MLC &amp; Crescent Schools archives.
+                </p>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                    <a href="gallery.php?category=muslimah-fair" class="btn-cta-crimson" style="padding: 12px 26px; font-size: 15px;">
+                        View Muslimah Fair 2026 Gallery (50+ Photos) <span class="icon"><i class="fa-regular fa-arrow-right"></i></span>
+                    </a>
+                    <a href="gallery.php" class="tl-primary-btn" style="border-color: var(--mlc-primary-emerald); color: var(--mlc-primary-emerald);">
+                        Browse All Archives <span class="icon" style="background: var(--mlc-primary-emerald); color: #fff;"><i class="fa-regular fa-arrow-right"></i></span>
+                    </a>
+                </div>
+            </div>
             <div class="gallary-wrap wrap-1">
                 <div class="gallery-scroll-wrap">
                     <div class="gallary-scroll-item">
-                        <a href="assets/img/mlc/Cresent school compond.jpeg" class="venobox" data-gall="gallary1"><img src="assets/img/mlc/Cresent school compond.jpeg" alt="img"></a>
+                        <a href="assets/img/mlc/muslimah-fair-2026/mf2026-excos-at-the-event.jpg" class="venobox" data-gall="gallary1" title="MLC Executive Members at Muslimah Fair 2026"><img src="assets/img/mlc/muslimah-fair-2026/mf2026-excos-at-the-event.jpg" alt="MLC Executive Members at Muslimah Fair 2026"></a>
                     </div>
                     <div class="gallary-scroll-item">
-                        <a href="assets/img/mlc/cresent architecture.jpeg" class="venobox" data-gall="gallary1"><img src="assets/img/mlc/cresent architecture.jpeg" alt="img"></a>
+                        <a href="assets/img/mlc/muslimah-fair-2026/mf2026-4-excos.jpg" class="venobox" data-gall="gallary1" title="Executive Council Sisters at Muslimah Fair 2026"><img src="assets/img/mlc/muslimah-fair-2026/mf2026-4-excos.jpg" alt="Executive Council Sisters at Muslimah Fair 2026"></a>
                     </div>
                     <div class="gallary-scroll-item">
-                        <a href="assets/img/mlc/cresent school grop picture.jpeg" class="venobox" data-gall="gallary1"><img src="assets/img/mlc/cresent school grop picture.jpeg" alt="img"></a>
+                        <a href="assets/img/mlc/muslimah-fair-2026/mf2026-bag-vendors.jpg" class="venobox" data-gall="gallary1" title="Safryan Craft Bags at Muslimah Fair 2026"><img src="assets/img/mlc/muslimah-fair-2026/mf2026-bag-vendors.jpg" alt="Safryan Craft Bags at Muslimah Fair 2026"></a>
                     </div>
                     <div class="gallary-scroll-item">
-                        <a href="assets/img/mlc/cresent students.jpeg" class="venobox" data-gall="gallary1"><img src="assets/img/mlc/cresent students.jpeg" alt="img"></a>
+                        <a href="assets/img/mlc/muslimah-fair-2026/mf2026-games.jpg" class="venobox" data-gall="gallary1" title="Shades of Ramadan Games & Books at Muslimah Fair 2026"><img src="assets/img/mlc/muslimah-fair-2026/mf2026-games.jpg" alt="Islamic Games at Muslimah Fair 2026"></a>
                     </div>
                 </div>
             </div>

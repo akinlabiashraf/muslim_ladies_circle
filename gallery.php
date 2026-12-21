@@ -1,9 +1,11 @@
 <?php include 'includes/header.php'; ?>
 
 <?php
+include 'includes/muslimah_fair_gallery_data.php';
+
 // Gallery items array containing all MLC and Crescent Schools photos classified by category
-// MLC items ordered first so that Page 1 (All Archives) showcases MLC initiatives & sisterhood
-$gallery_items = [
+// Latest flagship event (Muslimah Fair 2026) leads the archive, followed by MLC & Crescent chronicles
+$gallery_items = array_merge($muslimah_fair_gallery_items, [
     // --- USRAH & GOVERNANCE ---
     [
         'img' => 'assets/img/mlc/meeting-on-gallery-page.jpg',
@@ -281,10 +283,13 @@ $gallery_items = [
         'subtitle' => 'Serene Learning Environment',
         'category' => 'crescent'
     ]
-];
+]);
+
+// Count Muslimah Fair 2026 photos dynamically
+$mf_photo_count = count($muslimah_fair_gallery_items);
 
 // Get current selected category
-$selected_category = isset($_GET['category']) && in_array($_GET['category'], ['crescent', 'charity', 'usrah', 'qurban']) ? $_GET['category'] : 'all';
+$selected_category = isset($_GET['category']) && in_array($_GET['category'], ['muslimah-fair', 'crescent', 'charity', 'usrah', 'qurban']) ? $_GET['category'] : 'all';
 
 // Filter gallery items list based on selected category
 $filtered_items = [];
@@ -298,8 +303,8 @@ if ($selected_category === 'all') {
     }
 }
 
-// Pagination logic based on filtered list (9 items per page for clean 3x3 layout)
-$items_per_page = 9;
+// Pagination logic based on filtered list (12 items per page for clean 3x4 desktop grid)
+$items_per_page = 12;
 $total_items = count($filtered_items);
 $total_pages = ceil($total_items / $items_per_page);
 
@@ -431,7 +436,154 @@ $category_param = ($selected_category !== 'all') ? '&category=' . urlencode($sel
     width: 100% !important;
     height: 100% !important;
     object-fit: cover !important;
-    transition: transform 0.3s ease !important;
+    object-position: center 20% !important;
+    transition: transform 0.35s ease !important;
+}
+.gallary-item-inner a:hover img {
+    transform: scale(1.04) !important;
+}
+
+/* Muslimah Fair 2026 Featured Filter Badge & Recap Banner */
+.filter-btn-featured {
+    position: relative;
+    border-color: rgba(91, 20, 120, 0.28) !important;
+    background: linear-gradient(135deg, rgba(91, 20, 120, 0.08), rgba(11, 83, 37, 0.08)) !important;
+    color: #4b0f66 !important;
+    font-weight: 600 !important;
+}
+.filter-btn-featured.active {
+    background: linear-gradient(135deg, #0B5325 0%, #4b0f66 100%) !important;
+    border-color: #0B5325 !important;
+    color: #ffffff !important;
+}
+.filter-new-badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 7px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    border-radius: 999px;
+    background: #A00000;
+    color: #ffffff;
+    vertical-align: middle;
+}
+.filter-btn-featured.active .filter-new-badge {
+    background: #f3d678;
+    color: #1c0b2b;
+}
+
+.mf-gallery-callout {
+    background: linear-gradient(135deg, #062f15 0%, #0B5325 55%, #4b0f66 100%);
+    border: 1.5px solid rgba(243, 214, 120, 0.55);
+    border-radius: 20px;
+    padding: 22px 28px;
+    margin-bottom: 36px;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    box-shadow: 0 14px 36px rgba(6, 47, 21, 0.16);
+}
+.mf-gallery-callout h3 {
+    color: #ffffff !important;
+    font-size: 21px;
+    font-weight: 700;
+    margin: 4px 0 4px;
+}
+.mf-gallery-callout p {
+    color: #d9ecdd;
+    font-size: 14px;
+    margin: 0;
+}
+
+.mf-gallery-hero-recap {
+    background: linear-gradient(145deg, #062f15 0%, #0B5325 52%, #420d5b 100%);
+    border: 2px solid rgba(243, 214, 120, 0.6);
+    border-radius: 24px;
+    padding: 32px;
+    margin-bottom: 42px;
+    color: #ffffff;
+    box-shadow: 0 20px 50px rgba(6, 47, 21, 0.2);
+}
+.mf-gallery-recap-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(243, 214, 120, 0.16);
+    border: 1px solid rgba(243, 214, 120, 0.45);
+    color: #ffe382;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+}
+.mf-gallery-recap-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 16px 0 20px;
+}
+.mf-gallery-recap-stat {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 12px;
+    padding: 8px 14px;
+    font-size: 13px;
+    color: #eef7ef;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+.mf-gallery-recap-stat i {
+    color: #ffe382;
+}
+.mf-gallery-video-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+.mf-gallery-video-card {
+    background: rgba(0, 0, 0, 0.35);
+    border: 1.5px solid rgba(243, 214, 120, 0.45);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+.mf-gallery-video-card video {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    background: #000000;
+    display: block;
+}
+.mf-gallery-video-cap {
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #ffe382;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(4, 24, 11, 0.85);
+}
+@media (max-width: 767px) {
+    .mf-gallery-hero-recap {
+        padding: 22px 18px;
+    }
+    .mf-gallery-video-grid {
+        grid-template-columns: 1fr;
+    }
+    .mf-gallery-callout {
+        padding: 18px;
+    }
 }
 
 /* Ensure no visual hover overlays appear on images */
@@ -501,6 +653,9 @@ $category_param = ($selected_category !== 'all') ? '&category=' . urlencode($sel
                 <div class="portfolio-filter-buttons-wrap">
                     <div class="portfolio-filter-buttons">
                         <a href="gallery.php?category=all" class="filter-btn <?php echo ($selected_category === 'all') ? 'active' : ''; ?>">All Archives</a>
+                        <a href="gallery.php?category=muslimah-fair" class="filter-btn filter-btn-featured <?php echo ($selected_category === 'muslimah-fair') ? 'active' : ''; ?>">
+                            <i class="fa-solid fa-sparkles" style="margin-right: 4px;"></i> Muslimah Fair 2026 <span class="filter-new-badge"><?php echo $mf_photo_count; ?> Photos</span>
+                        </a>
                         <a href="gallery.php?category=crescent" class="filter-btn <?php echo ($selected_category === 'crescent') ? 'active' : ''; ?>">Crescent Schools</a>
                         <a href="gallery.php?category=charity" class="filter-btn <?php echo ($selected_category === 'charity') ? 'active' : ''; ?>">Charity & Outreach</a>
                         <a href="gallery.php?category=usrah" class="filter-btn <?php echo ($selected_category === 'usrah') ? 'active' : ''; ?>">Usrah & Governance</a>
@@ -508,13 +663,79 @@ $category_param = ($selected_category !== 'all') ? '&category=' . urlencode($sel
                     </div>
                 </div>
 
+                <?php if ($selected_category === 'muslimah-fair'): ?>
+                <!-- Dedicated Muslimah Fair 2026 Event Recap & Video Highlights Banner -->
+                <div class="mf-gallery-hero-recap">
+                    <div class="row align-items-center g-4">
+                        <div class="col-lg-6">
+                            <span class="mf-gallery-recap-badge">
+                                <i class="fa-solid fa-camera-retro"></i> Official Event Album • Dec 18–19, 2026
+                            </span>
+                            <h3 style="color: #fff; font-size: 28px; font-weight: 700; line-height: 1.25; margin-bottom: 10px;">
+                                Muslimah Fair 2026 — Photo &amp; Video Chronicles
+                            </h3>
+                            <p style="color: #dceee0; font-size: 15px; line-height: 1.65; margin-bottom: 0;">
+                                Relive two unforgettable days of modest fashion, halal culinary delights, Islamic education, sisterhood, and enterprise at <strong>Crescent Schools, 1004 Estate, Victoria Island, Lagos</strong>.
+                            </p>
+                            <div class="mf-gallery-recap-stats">
+                                <span class="mf-gallery-recap-stat"><i class="fa-solid fa-images"></i> <?php echo $mf_photo_count; ?> Curated Photos</span>
+                                <span class="mf-gallery-recap-stat"><i class="fa-solid fa-film"></i> 2 Event Videos</span>
+                                <span class="mf-gallery-recap-stat"><i class="fa-solid fa-store"></i> 60 Vendors Under One Roof</span>
+                            </div>
+                            <div class="d-flex flex-wrap gap-2">
+                                <a href="vendors.php" class="mf-btn mf-btn-crimson" style="background: #A00000; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px;">
+                                    <i class="fa-solid fa-shop"></i> Browse Vendor Directory
+                                </a>
+                                <a href="https://muslimnews.com.ng/2026/12/12/muslim-ladies-circle-to-bring-60-vendors-under-one-roof-at-muslimah-fair-2026/" target="_blank" rel="noopener noreferrer" class="mf-btn" style="background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.35); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px;">
+                                    <i class="fa-regular fa-newspaper"></i> Muslim News Report
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="mf-gallery-video-grid">
+                                <div class="mf-gallery-video-card">
+                                    <video controls playsinline preload="metadata" poster="assets/img/mlc/muslimah-fair-2026/mf2026-excos-at-the-event.jpg">
+                                        <source src="assets/video/muslimah-fair-live.mp4" type="video/mp4">
+                                    </video>
+                                    <div class="mf-gallery-video-cap">
+                                        <i class="fa-solid fa-circle-play"></i> Opening Day Fair Atmosphere
+                                    </div>
+                                </div>
+                                <div class="mf-gallery-video-card">
+                                    <video controls playsinline preload="metadata" poster="assets/img/mlc/muslimah-fair-2026/mf2026-games.jpg">
+                                        <source src="assets/video/muslimah-fair-games.mp4" type="video/mp4">
+                                    </video>
+                                    <div class="mf-gallery-video-cap">
+                                        <i class="fa-solid fa-circle-play"></i> Interactive Games &amp; Fair Fun
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <?php else: ?>
+                <!-- Compact Spotlight Callout Leading Visitors to Muslimah Fair 2026 Album -->
+                <div class="mf-gallery-callout">
+                    <div>
+                        <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase; color: #ffe382;">
+                            <i class="fa-solid fa-sparkles"></i> Latest Event Album • Dec 18–19, 2026
+                        </span>
+                        <h3>Muslimah Fair 2026 Official Photos &amp; Videos Are Live!</h3>
+                        <p>Explore <?php echo $mf_photo_count; ?> vibrant photos &amp; 2 highlight videos from Crescent Schools, 1004 Estate, Victoria Island, Lagos.</p>
+                    </div>
+                    <a href="gallery.php?category=muslimah-fair" class="btn-cta-crimson" style="padding: 11px 22px; font-size: 14px; white-space: nowrap;">
+                        View Muslimah Fair Album <span class="icon"><i class="fa-regular fa-arrow-right"></i></span>
+                    </a>
+                </div>
+                <?php endif; ?>
+
                 <!-- Gallery Grid -->
                 <div class="gallary-item-wrap-inner">
                     <?php if (count($paginated_items) > 0): ?>
                         <?php foreach ($paginated_items as $item): ?>
                         <div class="gallary-item-inner">
-                            <a href="<?php echo htmlspecialchars($item['img']); ?>" class="venobox" data-gall="gallary1">
-                                <img src="<?php echo htmlspecialchars($item['img']); ?>" alt="<?php echo htmlspecialchars($item['title']); ?>">
+                            <a href="<?php echo htmlspecialchars($item['img']); ?>" class="venobox" data-gall="gallary1" title="<?php echo htmlspecialchars($item['title'] . ' — ' . $item['subtitle']); ?>">
+                                <img src="<?php echo htmlspecialchars($item['img']); ?>" alt="<?php echo htmlspecialchars($item['title']); ?>" loading="lazy">
                             </a>
                             <h4 class="title">
                                 <?php echo htmlspecialchars($item['title']); ?>

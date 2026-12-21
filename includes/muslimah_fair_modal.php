@@ -160,21 +160,21 @@
             <div class="mf-modal-info-col">
                 <div class="mf-live-pill mf-live-pill-now">
                     <span class="mf-pulse-dot"></span>
-                    <span>Happening Live Today • Dec 18–19, 2026</span>
+                    <span>Event Recap • Dec 18–19, 2026 Highlights</span>
                 </div>
 
                 <h2 id="mlcFairModalTitle" class="mf-modal-heading">
-                    The Wait Is Over — <span>Muslimah Fair 2026</span> Is Live Now!
+                    Relive <span>Muslimah Fair 2026</span> — Photos &amp; Videos Now Live!
                 </h2>
 
                 <p class="mf-modal-live-lead">
-                    <i class="fa-solid fa-location-dot"></i>
-                    Happening live at <strong>Crescent Schools, 1004 Estate, Victoria Island, Lagos</strong> (10:00 AM – 6:00 PM) — <strong>Free Entry for the Whole Family!</strong>
+                    <i class="fa-solid fa-camera-retro"></i>
+                    Held at <strong>Crescent Schools, 1004 Estate, Victoria Island, Lagos</strong> — browse <strong>50+ official event photos &amp; highlight videos</strong> now live in our gallery!
                 </p>
 
                 <!-- Event Live Description -->
                 <p class="mf-modal-excerpt">
-                    Doors are officially open! Step in today and tomorrow to shop from <strong>60 curated vendors under one roof</strong> — modest fashion, abayas, beauty &amp; skincare, perfumes, Islamic books, handmade crafts, delicious halal food &amp; lifestyle — plus networking and exclusive fair discounts.
+                    Thank you to our <strong>60 curated vendors</strong>, families, and sisters who made Muslimah Fair 2026 an unforgettable success. Explore all captured moments of modest fashion, halal food, Islamic books, crafts, games, and sisterhood!
                 </p>
 
                 <!-- Key Event Meta Grid -->
@@ -223,14 +223,14 @@
 
                 <!-- Action CTAs -->
                 <div class="mf-modal-actions">
+                    <a href="gallery.php?category=muslimah-fair" class="mf-btn mf-btn-crimson">
+                        <i class="fa-solid fa-images"></i> View 50+ Event Photos <i class="fa-regular fa-arrow-right"></i>
+                    </a>
                     <a href="vendors.php" class="mf-btn mf-btn-emerald">
-                        <i class="fa-solid fa-shop"></i> Explore 35+ Vendors
+                        <i class="fa-solid fa-shop"></i> Exhibitor Directory
                     </a>
-                    <a href="https://muslimnews.com.ng/2026/12/12/muslim-ladies-circle-to-bring-60-vendors-under-one-roof-at-muslimah-fair-2026/" target="_blank" rel="noopener noreferrer" class="mf-btn mf-btn-crimson">
-                        <i class="fa-regular fa-newspaper"></i> Muslim News Report <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                    </a>
-                    <a href="blog-details.php" class="mf-btn mf-btn-outline">
-                        <i class="fa-solid fa-circle-info"></i> Event Guide
+                    <a href="https://muslimnews.com.ng/2026/12/12/muslim-ladies-circle-to-bring-60-vendors-under-one-roof-at-muslimah-fair-2026/" target="_blank" rel="noopener noreferrer" class="mf-btn mf-btn-outline">
+                        <i class="fa-regular fa-newspaper"></i> Muslim News
                     </a>
                 </div>
 
@@ -254,16 +254,16 @@
     </div>
 </div>
 
-<!-- Floating Muslimah Fair 2026 Live Pill -->
-<button type="button" id="mlcFloatingFairTrigger" class="mf-floating-trigger" aria-label="Watch Muslimah Fair 2026 Live Event Video" title="Muslimah Fair 2026 — Happening Live Now!">
+<!-- Floating Muslimah Fair 2026 Event Highlights Pill -->
+<a href="gallery.php?category=muslimah-fair" class="mf-floating-trigger" style="text-decoration: none;" aria-label="View Muslimah Fair 2026 Event Photos in Gallery" title="View 50+ Muslimah Fair 2026 Event Photos">
     <span class="mf-floating-badge-icon">
-        <i class="fa-solid fa-play"></i>
+        <i class="fa-solid fa-images"></i>
     </span>
     <span class="mf-floating-text">
         <span class="mf-floating-title">Muslimah Fair 2026</span>
-        <span class="mf-floating-timer" id="mlcFairMiniTimer">LIVE NOW • Watch Video</span>
+        <span class="mf-floating-timer">50+ Event Photos &rarr;</span>
     </span>
-</button>
+</a>
 
 <script>
 // Self-contained video sound & playback guard (works even if external JS is server-cached)
