@@ -28,11 +28,11 @@ jobs:
           CLEAN_HOST=$(echo "$RAW_HOST" | sed -E 's|^https?://||; s|:[0-9]+/?$||; s|/$||; s|^cpanel\.||')
           REPO_ROOT="/home/${CPANEL_USER}/repositories/muslim_ladies_circle"
 
-          # Try cPanel proxy subdomain on standard HTTPS port 443 first, then direct port 2083
+          # Try cPanel proxy subdomain on standard HTTPS port 443 first, then direct port 2083 (force IPv4)
           BASE_URL=""
           for CANDIDATE in "https://cpanel.${CLEAN_HOST}" "https://${CLEAN_HOST}:2083"; do
             echo "Testing cPanel UAPI endpoint..."
-            if curl -sS -k --connect-timeout 15 --max-time 30 \
+            if curl -4 -sS -k --connect-timeout 25 --max-time 40 \
               -H "Authorization: cpanel ${CPANEL_USER}:${CPANEL_API_TOKEN}" \
               "${CANDIDATE}/execute/Variables/get_user_information" | jq -e '.status == 1' >/dev/null 2>&1; then
               BASE_URL="$CANDIDATE"
@@ -47,7 +47,7 @@ jobs:
           fi
 
           echo "1) Pulling latest 'main' branch from GitHub onto cPanel..."
-          UPDATE_RES=$(curl -sS -k --connect-timeout 20 --max-time 90 --fail-with-body \
+          UPDATE_RES=$(curl -4 -sS -k --connect-timeout 25 --max-time 180 --fail-with-body \
             -H "Authorization: cpanel ${CPANEL_USER}:${CPANEL_API_TOKEN}" \
             --get \
             --data-urlencode "repository_root=${REPO_ROOT}" \
@@ -61,7 +61,7 @@ jobs:
           fi
 
           echo "2) Triggering cPanel .cpanel.yml deployment to muslimladiescircle.org.ng..."
-          DEPLOY_RES=$(curl -sS -k --connect-timeout 20 --max-time 90 --fail-with-body \
+          DEPLOY_RES=$(curl -4 -sS -k --connect-timeout 25 --max-time 180 --fail-with-body \
             -H "Authorization: cpanel ${CPANEL_USER}:${CPANEL_API_TOKEN}" \
             --get \
             --data-urlencode "repository_root=${REPO_ROOT}" \
